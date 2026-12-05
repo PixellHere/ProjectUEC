@@ -1,0 +1,63 @@
+# Generated folders
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+
+# Visual Studio / IDE
+.vs/
+.idea/
+.vscode/
+*.VC.db
+*.VC.opendb
+*.sdf
+*.opensdf
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.sln.ide
+
+# Build files
+*.obj
+*.o
+*.pch
+*.pdb
+*.ilk
+*.idb
+*.ipch
+*.lib
+*.exp
+*.dll
+*.exe
+*.app
+
+# Unreal generated files
+*.generated.h
+*.gen.cpp
+*.modules
+*.target
+*.manifest
+*.sym
+*.ipa
+
+# Logs
+*.log
+
+# Autosaves and backups
+*.autosave
+*.bak
+*.tmp
+
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Rider
+.idea/
+*.sln.iml
+
+# Visual Studio solution user files
+*.slnx
+*.vsconfig
