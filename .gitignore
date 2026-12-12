@@ -56,6 +56,7 @@ Desktop.ini
 
 # Rider
 .idea/
+*.sln
 *.sln.iml
 
 # Visual Studio solution user files
