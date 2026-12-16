@@ -3,12 +3,12 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GameFramework/Character.h"
+#include "CharacterBase.h"
 #include "InputActionValue.h"
 #include "MainCharacter.generated.h"
 
 UCLASS()
-class PROJECTUEC_API AMainCharacter : public ACharacter
+class PROJECTUEC_API AMainCharacter : public ACharacterBase
 {
 	GENERATED_BODY()
 	
@@ -23,6 +23,8 @@ class PROJECTUEC_API AMainCharacter : public ACharacter
 	class UInputAction* MoveAction;
 	UPROPERTY(EditAnywhere, Category="Input")
 	class UInputAction* LookAction;
+	UPROPERTY(EditAnywhere, Category="Input")
+	class UInputAction* SprintAction;
 
 public:
 	// Sets default values for this character's properties
