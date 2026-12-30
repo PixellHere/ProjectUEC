@@ -17,7 +17,21 @@ class PROJECTUEC_API AMainPlayerController : public APlayerController
 	UPROPERTY(EditAnywhere, Category = "Input|Input Mapping")
 	TArray<class UInputMappingContext*> DefaultMappingContexts;
 	
+	UPROPERTY(EditAnywhere, Category = "Widgets")
+	TSubclassOf<class UMainHUDWidget> HUDWidgetClass;
+	UPROPERTY(EditAnywhere, Category = "Widgets")
+	TSubclassOf<class UDeathScreenWidget> DeathScreenWidgetClass;
+	
+	UPROPERTY()
+	UMainHUDWidget* HUDWidget;
+	UPROPERTY()
+	UDeathScreenWidget* DeathScreenWidget;
+	
 public:
 	virtual void SetupInputComponent() override;
 	virtual void BeginPlay() override;
+	virtual void OnPossess(APawn* InPawn) override;
+	
+	UFUNCTION()
+	void HandleDeath();
 };

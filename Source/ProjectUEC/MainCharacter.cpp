@@ -38,11 +38,6 @@ void AMainCharacter::BeginPlay()
 void AMainCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-	
-	if (GEngine != nullptr)
-	{
-		GEngine->AddOnScreenDebugMessage(1, 0.1f, FColor::Green, FString::Printf(TEXT("Stamina %.1f"), Stamina));
-	}
 }
 
 // Called to bind functionality to input

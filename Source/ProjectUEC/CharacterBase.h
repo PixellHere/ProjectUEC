@@ -6,6 +6,10 @@
 #include "GameFramework/Character.h"
 #include "CharacterBase.generated.h"
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnDeath);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnDamaged, float, Health, float, MaxHealth);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnStaminaChanged, float, Stamina, float, MaxStamina);
+
 UCLASS()
 class PROJECTUEC_API ACharacterBase : public ACharacter
 {
@@ -14,6 +18,13 @@ class PROJECTUEC_API ACharacterBase : public ACharacter
 public:
 	// Sets default values for this character's properties
 	ACharacterBase();
+	
+	UPROPERTY(BlueprintAssignable, Category="Events")
+	FOnDeath OnDeath;
+	UPROPERTY(BlueprintAssignable, Category="Events")
+	FOnDamaged OnDamaged;
+	UPROPERTY(BlueprintAssignable, Category="Events")
+	FOnStaminaChanged OnStaminaChanged;
 
 protected:
 	// Called when the game starts or when spawned
@@ -47,6 +58,17 @@ protected:
 	
 	UPROPERTY(VisibleAnywhere, Category="Movement")
 	bool bIsRunning;
+	
+	void SetStamina(float NewStamina)
+	{
+		NewStamina = FMath::Clamp(NewStamina, 0.0f, MaxStamina);
+		if (NewStamina == Stamina)
+		{
+			return;
+		}
+		Stamina = NewStamina;
+		OnStaminaChanged.Broadcast(Stamina,MaxStamina);
+	}
 
 public:	
 	// Called every frame
@@ -86,4 +108,6 @@ public:
 	
 	virtual void StartRunning();
 	virtual void StopRunning();
+	
+	virtual void PostInitializeComponents();
 };

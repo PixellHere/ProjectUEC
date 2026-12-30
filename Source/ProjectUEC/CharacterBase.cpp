@@ -3,7 +3,6 @@
 
 #include "CharacterBase.h"
 #include "GameFramework/CharacterMovementComponent.h"
-#include "Engine/Engine.h"
 
 // Sets default values
 ACharacterBase::ACharacterBase()
@@ -28,8 +27,6 @@ ACharacterBase::ACharacterBase()
 // Called when the game starts or when spawned
 void ACharacterBase::BeginPlay()
 {
-	Health = MaxHealth;
-	Stamina = MaxStamina;
 	Super::BeginPlay();
 	UCharacterMovementComponent* Movement = GetCharacterMovement();
 	if (Movement != nullptr)
@@ -59,8 +56,7 @@ void ACharacterBase::Tick(float DeltaTime)
 	{
 		if (!IsFalling)
 		{
-			Stamina -= StaminaUsage*DeltaTime;
-			Stamina = FMath::Clamp(Stamina, 0.0f, MaxStamina);
+			SetStamina(Stamina - StaminaUsage*DeltaTime);
 		}
 		
 		if (Stamina == 0.0f)
@@ -71,8 +67,7 @@ void ACharacterBase::Tick(float DeltaTime)
 	{
 		if (StaminaRegenerationPause == 0.0f)
 		{
-			Stamina += StaminaRegeneration*DeltaTime;
-			Stamina = FMath::Clamp(Stamina, 0.0f, MaxStamina);
+			SetStamina(Stamina + StaminaRegeneration*DeltaTime);
 		}
 	}
 }
@@ -84,6 +79,7 @@ void ACharacterBase::Die()
 	{
 		Movement->DisableMovement();
 	}
+	OnDeath.Broadcast();
 }
 
 float ACharacterBase::TakeDamage(float DamageAmount, struct FDamageEvent const& DamageEvent,
@@ -95,7 +91,8 @@ float ACharacterBase::TakeDamage(float DamageAmount, struct FDamageEvent const& 
 	{
 		Health -= Super::TakeDamage(DamageAmount, DamageEvent, EventInstigator, DamageCauser);
 		Health = FMath::Clamp(Health, 0.0f, MaxHealth);
-			
+		OnDamaged.Broadcast(Health, MaxHealth);
+		
 		if (Health <= 0.f)
 		{
 			Die();
@@ -127,4 +124,11 @@ void ACharacterBase::StopRunning()
 		}
 		bIsRunning = false;
 	}
+}
+
+void ACharacterBase::PostInitializeComponents()
+{
+	Super::PostInitializeComponents();
+	Health = MaxHealth;
+	Stamina = MaxStamina;
 }
